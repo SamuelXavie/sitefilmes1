@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineCatálogo - Filmes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo" onclick="loadHome()">🎬 CineCatálogo</h1>
+        
+        <form class="search-form" onsubmit="handleSearch(event)">
+          <input type="text" id="searchInput" placeholder="🔍 Buscar filmes..." class="search-input">
+        </form>
+
+        <nav class="genres-nav" id="genresNav">
+          <!-- Gêneros carregados via JS -->
+        </nav>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      </div>
+      
+      <div class="mobile-menu" id="mobileMenu">
+        <div id="mobileGenres"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container" id="mainContent">
+    <!-- Conteúdo carregado via JS -->
+  </main>
+
+  <!-- Modal de Detalhes do Filme -->
+  <div class="modal" id="movieModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>🎬 CineCatálogo © <span id="year"></span> | Dados: TMDB</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
