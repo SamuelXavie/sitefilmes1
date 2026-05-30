@@ -28,7 +28,11 @@
                         ❤️ <span id="fav-count">0</span>
                     </button>
                     <div class="user-menu" id="userMenu">
-                        <button class="btn-login" onclick="openAuthModal()">👤 Entrar</button>
+                        <button class="btn-login" id="btnLogin" onclick="openAuthModal()">👤 Entrar</button>
+                        <button class="user-chip" id="userChip" onclick="toggleUserDropdown()" type="button" title="Menu do usuário" style="display: none;">
+                            <span class="user-avatar-mini" id="userAvatarMini">U</span>
+                            <span id="userChipName">Usuário</span>
+                        </button>
                         <div class="user-dropdown" id="userDropdown">
                             <div class="dropdown-header">
                                 <span class="user-avatar" id="userAvatar">U</span>
