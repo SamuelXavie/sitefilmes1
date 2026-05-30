@@ -40,13 +40,25 @@ function toggleMenu() {
 // Toggle User Dropdown
 function toggleUserDropdown() {
     if (!currentUser) return;
-    userDropdown.classList.toggle('active');
+
+    if (userDropdown.classList.contains('active')) {
+        userDropdown.classList.remove('active');
+        clearTimeout(userDropdown.hideTimer);
+        return;
+    }
+
+    userDropdown.classList.add('active');
+    clearTimeout(userDropdown.hideTimer);
+    userDropdown.hideTimer = setTimeout(() => {
+        userDropdown.classList.remove('active');
+    }, 3000);
 }
 
 // Fechar dropdown ao clicar fora
 document.addEventListener('click', (e) => {
     if (!userMenu.contains(e.target)) {
         userDropdown.classList.remove('active');
+        clearTimeout(userDropdown.hideTimer);
     }
 });
 
@@ -374,19 +386,27 @@ function logout() {
 }
 
 function updateAuthUI() {
-    const btnLogin = document.querySelector('.btn-login');
+    const btnLogin = document.getElementById('btnLogin');
+    const userChip = document.getElementById('userChip');
     const favCountEl = document.getElementById('fav-count');
-    
+
     if (currentUser) {
         btnLogin.style.display = 'none';
-        userDropdown.style.display = 'block';
+        userChip.style.display = 'flex';
+        userDropdown.classList.remove('active');
+        clearTimeout(userDropdown.hideTimer);
+
         document.getElementById('userName').textContent = currentUser.name;
         document.getElementById('userEmail').textContent = currentUser.email;
         document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('userAvatarMini').textContent = currentUser.name.charAt(0).toUpperCase();
+        document.getElementById('userChipName').textContent = currentUser.name;
         favCountEl.textContent = favorites.length;
     } else {
         btnLogin.style.display = 'block';
-        userDropdown.style.display = 'none';
+        userChip.style.display = 'none';
+        userDropdown.classList.remove('active');
+        clearTimeout(userDropdown.hideTimer);
         favCountEl.textContent = '0';
     }
 }
