@@ -84,10 +84,10 @@ HEADER
 .search-input {
     width: 100%;
     padding: 10px 16px;
-    border: 1px solid #333;
+    border: 1px solid #d1d5db;
     border-radius: 8px;
-    background: var(--bg-input);
-    color: var(--text-white);
+    background: #ffffff;
+    color: #111827;
     font-size: 14px;
     transition: all 0.3s;
 }
@@ -99,7 +99,7 @@ HEADER
 }
 
 .search-input::placeholder {
-    color: var(--text-gray);
+    color: #6b7280;
 }
 
 .genres-nav {
@@ -182,6 +182,36 @@ HEADER
 .btn-login:hover {
     background: var(--primary-dark);
     transform: translateY(-2px);
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-input);
+    border: 1px solid #333;
+    color: var(--text-white);
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.user-chip:hover {
+    background: #2f2f2f;
+    border-color: var(--primary-color);
+}
+
+.user-avatar-mini {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
 }
 
 .user-dropdown {
